@@ -1,0 +1,233 @@
+@import './tokens.css';
+
+/* ---- Reset ------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-obsidian);
+  color: var(--text-on-dark);
+  font-family: var(--font-body);
+  font-size: var(--t-base);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure, blockquote {
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 500;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--c-champagne);
+  color: var(--c-obsidian);
+}
+
+/* ---- Focus ------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--c-champagne);
+  outline-offset: 4px;
+}
+
+/* ---- Typography primitives -------------------------------- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: var(--lh-none);
+  letter-spacing: var(--ls-tight);
+}
+
+.serif {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-family: var(--font-body);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.eyebrow::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.eyebrow--plain::before {
+  display: none;
+}
+
+/* ---- Layout primitives ------------------------------------ */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+.section--dark {
+  background: var(--c-obsidian);
+  color: var(--text-on-dark);
+}
+
+.section--graphite {
+  background: var(--c-graphite);
+  color: var(--text-on-dark);
+}
+
+.section--light {
+  background: var(--c-ivory);
+  color: var(--text-on-light);
+}
+
+/* ---- Media wrapper ----------------------------------------- */
+.media {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--c-surface-dark);
+}
+
+.media__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--dur-md) var(--ease-smooth);
+}
+
+.media.is-loaded .media__img {
+  opacity: 1;
+}
+
+.media__fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--c-graphite);
+  color: var(--c-muted);
+  border: 1px solid var(--c-line-dark);
+}
+
+.media__fallback-mark {
+  font-family: var(--font-display);
+  font-size: var(--t-lg);
+  letter-spacing: var(--ls-wider);
+}
+
+.rule {
+  height: 1px;
+  width: 100%;
+  background: var(--c-line-dark);
+  border: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Shared text treatments ------------------------------- */
+.lede {
+  font-size: var(--t-lg);
+  line-height: 1.55;
+  color: var(--text-on-dark-muted);
+  font-weight: 300;
+}
+
+.section--light .lede {
+  color: var(--text-on-light-muted);
+}
+
+.accent {
+  color: var(--c-champagne);
+}
+
+.route-fallback {
+  min-height: 100vh;
+  background: var(--c-obsidian);
+}
+
+/* ---- Reduced motion --------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

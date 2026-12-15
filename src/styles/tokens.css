@@ -1,0 +1,115 @@
+/* ============================================================
+   APEX AUTOMOTIVE — DESIGN TOKENS
+   Single source of truth for colour, type, space, radius,
+   shadow, motion and layout. Components must use these tokens.
+   ============================================================ */
+
+:root {
+  /* ---- Colour palette -------------------------------------- */
+  --c-obsidian: #090b0e;
+  --c-graphite: #171a1e;
+  --c-graphite-raised: #20242a;
+  --c-porcelain: #eae8e2;
+  --c-ivory: #f4f1ea;
+  --c-titanium: #aeb4ba;
+  --c-champagne: #b6a17a;
+  --c-champagne-light: #d3c09b;
+  --c-muted: #777d83;
+
+  /* Derived / functional colours */
+  --c-ink: #0d1013;
+  --c-line-dark: rgba(234, 232, 226, 0.14);
+  --c-line-dark-strong: rgba(234, 232, 226, 0.28);
+  --c-line-light: rgba(9, 11, 14, 0.14);
+  --c-surface-dark: #101317;
+  --c-surface-light: #f4f1ea;
+  --c-overlay: rgba(9, 11, 14, 0.72);
+  --c-champagne-wash: rgba(182, 161, 122, 0.12);
+
+  /* On-dark text */
+  --text-on-dark: var(--c-ivory);
+  --text-on-dark-muted: var(--c-titanium);
+  /* On-light text */
+  --text-on-light: var(--c-ink);
+  --text-on-light-muted: #4c5259;
+
+  /* ---- Typography ------------------------------------------ */
+  --font-display: 'General Sans', 'Cabinet Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-alt: 'Cabinet Grotesk', 'General Sans', sans-serif;
+  --font-editorial: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Fluid type scale */
+  --t-micro: 0.6875rem;   /* 11px — eyebrows, overline labels */
+  --t-xs: 0.75rem;        /* 12px */
+  --t-sm: 0.8125rem;      /* 13px */
+  --t-base: 0.9375rem;    /* 15px — body */
+  --t-md: 1.0625rem;      /* 17px */
+  --t-lg: clamp(1.15rem, 1.5vw, 1.4rem);
+  --t-xl: clamp(1.4rem, 2.2vw, 2rem);
+  --t-2xl: clamp(1.8rem, 3.2vw, 3rem);
+  --t-display-3: clamp(2.1rem, 4.5vw, 3.75rem);
+  --t-display-2: clamp(2.8rem, 6.5vw, 5.75rem);
+  --t-display-1: clamp(3.6rem, 10.5vw, 10rem);
+
+  /* Letter spacing */
+  --ls-tight: -0.045em;
+  --ls-snug: -0.025em;
+  --ls-normal: 0;
+  --ls-wide: 0.08em;
+  --ls-wider: 0.16em;
+
+  /* Line height */
+  --lh-none: 0.92;
+  --lh-tight: 1.08;
+  --lh-snug: 1.3;
+  --lh-body: 1.7;
+
+  /* ---- Spacing scale (4 / 8 based) ------------------------- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 2.5rem;
+  --s-8: 3rem;
+  --s-9: 4rem;
+  --s-10: 5rem;
+  --s-11: 6rem;
+  --s-12: 8rem;
+
+  /* ---- Radius --------------------------------------------- */
+  --r-none: 0;
+  --r-sm: 2px;
+  --r-md: 4px;
+  --r-pill: 999px;
+
+  /* ---- Shadow --------------------------------------------- */
+  --shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.35);
+  --shadow-line: inset 0 0 0 1px var(--c-line-dark);
+
+  /* ---- Motion --------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-xs: 160ms;
+  --dur-sm: 260ms;
+  --dur-md: 460ms;
+  --dur-lg: 780ms;
+  --dur-xl: 1200ms;
+
+  /* ---- Layout --------------------------------------------- */
+  --container: 1512px;
+  --container-narrow: 1120px;
+  --gutter: clamp(1.25rem, 4.2vw, 5rem);
+  --nav-h: 84px;
+  --section-y: clamp(5rem, 11vw, 11rem);
+}
+
+@media (max-width: 720px) {
+  :root {
+    --nav-h: 68px;
+    --section-y: clamp(4rem, 16vw, 6rem);
+  }
+}
