@@ -1,0 +1,52 @@
+.services-section { border-top: 1px solid var(--c-line-dark); }
+
+.services-section__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  margin-bottom: var(--s-9);
+}
+.services-section__title { font-size: var(--t-display-2); color: var(--c-ivory); margin-top: var(--s-5); }
+.services-section__title .serif { color: var(--c-champagne); text-transform: none; }
+.services-section__lede { padding-bottom: var(--s-2); }
+
+.services-section__list { border-top: 1px solid var(--c-line-dark); }
+.service-row {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1fr) 32px;
+  gap: var(--s-4);
+  align-items: center;
+  padding-block: clamp(1.2rem, 2.6vw, 2rem);
+  border-bottom: 1px solid var(--c-line-dark);
+  transition: padding-inline var(--dur-md) var(--ease-out-expo), background var(--dur-md);
+}
+.service-row:hover { padding-inline: var(--s-4); background: var(--c-champagne-wash); }
+.service-row__n { font-family: var(--font-alt); font-size: var(--t-xs); font-weight: 700; color: var(--c-champagne); }
+.service-row__title { font-size: clamp(1.5rem, 3vw, 2.6rem); color: var(--c-ivory); letter-spacing: var(--ls-snug); }
+.service-row__text { font-size: var(--t-sm); color: var(--c-titanium); max-width: 46ch; }
+.service-row__arrow { font-size: var(--t-lg); color: var(--c-champagne); opacity: 0.5; transition: opacity var(--dur-sm), transform var(--dur-md) var(--ease-out-expo); }
+.service-row:hover .service-row__arrow { opacity: 1; transform: translate(3px, -3px); }
+
+.services-section__foot { margin-top: var(--s-8); }
+.services-section__all {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  color: var(--c-ivory);
+  border-bottom: 1px solid var(--c-line-dark-strong);
+  padding-bottom: var(--s-2);
+  transition: color var(--dur-sm);
+}
+.services-section__all:hover { color: var(--c-champagne); }
+
+@media (max-width: 900px) {
+  .services-section__head { grid-template-columns: 1fr; gap: var(--s-4); }
+  .service-row { grid-template-columns: 44px minmax(0, 1fr) 24px; row-gap: var(--s-2); }
+  .service-row__text { grid-column: 2 / 3; }
+  .service-row__arrow { grid-column: 3; grid-row: 1; }
+}
