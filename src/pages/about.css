@@ -1,0 +1,108 @@
+/* About / Our Story page */
+
+.about__title {
+  margin-top: var(--s-4);
+  font-size: var(--t-display-2);
+}
+
+.about__lede {
+  max-width: 60ch;
+  margin-top: var(--s-6);
+}
+
+.about__statement-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: var(--s-9) var(--s-10);
+  align-items: start;
+}
+
+.about__statement-quote {
+  font-size: var(--t-2xl);
+  line-height: 1.2;
+  color: var(--c-ink);
+}
+
+.about__statement-text p {
+  margin-bottom: var(--s-4);
+  color: var(--text-on-light-muted);
+  max-width: 62ch;
+}
+
+.about__disclaimer {
+  padding-left: var(--s-4);
+  border-left: 2px solid var(--c-champagne);
+  color: var(--text-on-light-muted) !important;
+  font-size: var(--t-xs);
+  letter-spacing: 0.02em;
+}
+
+.about__h2 {
+  font-size: var(--t-2xl);
+  margin-bottom: var(--s-6);
+}
+
+.about__pillars-head { margin-bottom: var(--s-8); }
+
+.about__pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-8) var(--s-10);
+}
+
+.about__pillar {
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--c-line-dark);
+}
+
+.about__pillar-n {
+  display: block;
+  margin-bottom: var(--s-3);
+  font-size: var(--t-micro);
+  letter-spacing: var(--ls-wider);
+  color: var(--c-champagne);
+}
+
+.about__pillar-title {
+  font-size: var(--t-lg);
+  margin-bottom: var(--s-3);
+}
+
+.about__pillar p {
+  color: var(--text-on-dark-muted);
+  max-width: 48ch;
+}
+
+.about__space-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--s-9) var(--s-10);
+  align-items: center;
+}
+
+.about__space-media { height: 34rem; }
+.about__space-image { height: 100%; }
+
+.about__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-top: var(--s-6);
+  font-size: var(--t-micro);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--c-champagne-light);
+}
+
+.about__link:hover { color: var(--c-ivory); }
+
+@media (max-width: 1024px) {
+  .about__statement-grid,
+  .about__space-grid { grid-template-columns: minmax(0, 1fr); }
+  .about__space-media { height: 24rem; order: 2; }
+}
+
+@media (max-width: 680px) {
+  .about__pillars-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
+  .about__space-media { height: 16rem; }
+}

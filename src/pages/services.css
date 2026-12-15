@@ -1,0 +1,97 @@
+/* Services page */
+
+.services__title {
+  margin-top: var(--s-4);
+  font-size: var(--t-display-2);
+}
+
+.services__lede {
+  max-width: 58ch;
+  margin-top: var(--s-6);
+}
+
+.services__h2 {
+  font-size: var(--t-2xl);
+  margin-bottom: var(--s-6);
+}
+
+.services__process-head { margin-bottom: var(--s-8); }
+
+.services__process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-6) var(--s-8);
+}
+
+.services__step {
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--c-line-dark);
+}
+
+.services__step-n {
+  display: block;
+  margin-bottom: var(--s-4);
+  font-family: var(--font-alt);
+  font-size: var(--t-2xl);
+  letter-spacing: var(--ls-tight);
+  color: var(--c-champagne);
+}
+
+.services__step-title {
+  font-size: var(--t-md);
+  margin-bottom: var(--s-3);
+}
+
+.services__step p {
+  color: var(--text-on-dark-muted);
+  font-size: var(--t-sm);
+}
+
+.services__promise-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-9) var(--s-10);
+  align-items: center;
+}
+
+.services__promise-text {
+  margin-bottom: var(--s-5);
+  color: var(--text-on-light-muted);
+  max-width: 52ch;
+}
+
+.services__promise-list {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.services__promise-list li {
+  position: relative;
+  padding-left: var(--s-5);
+  font-size: var(--t-sm);
+  color: var(--text-on-light-muted);
+}
+
+.services__promise-list li::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 6px;
+  height: 1px;
+  background: var(--c-champagne);
+}
+
+.services__promise-media { height: 30rem; }
+.services__promise-image { height: 100%; }
+
+@media (max-width: 1024px) {
+  .services__process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-7) var(--s-8); }
+  .services__promise-grid { grid-template-columns: minmax(0, 1fr); }
+  .services__promise-media { height: 20rem; order: 2; }
+}
+
+@media (max-width: 680px) {
+  .services__process-grid { grid-template-columns: minmax(0, 1fr); }
+  .services__promise-media { height: 14rem; }
+}
