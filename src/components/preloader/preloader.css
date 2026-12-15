@@ -1,0 +1,152 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: all;
+}
+
+.preloader__curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(182, 161, 122, 0.05), transparent 60%),
+    var(--c-obsidian);
+  will-change: transform;
+}
+
+/* Fine architectural frame lines */
+.preloader__curtain::before,
+.preloader__curtain::after {
+  content: '';
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  height: 1px;
+  background: var(--c-line-dark);
+}
+.preloader__curtain::before { top: calc(var(--nav-h) + 1.5rem); }
+.preloader__curtain::after { bottom: calc(var(--nav-h) + 1.5rem); }
+
+.preloader__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-inline: var(--gutter);
+}
+
+.preloader__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-5);
+}
+
+.preloader__mark {
+  width: 52px;
+  height: 52px;
+  color: var(--c-champagne);
+  will-change: transform, opacity;
+}
+
+.preloader__wordwrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.preloader__word {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 11vw, 8.5rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--c-ivory);
+  will-change: clip-path, transform;
+}
+
+.preloader__sub {
+  font-family: var(--font-body);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  color: var(--c-titanium);
+  margin-top: var(--s-3);
+  will-change: opacity, letter-spacing;
+}
+
+.preloader__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  margin-top: var(--s-8);
+  font-size: var(--t-xs);
+  letter-spacing: var(--ls-wide);
+  will-change: opacity, transform;
+}
+.preloader__line1 { color: var(--c-porcelain); }
+.preloader__line2 { font-size: var(--t-lg); color: var(--c-champagne); }
+
+.preloader__progress {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(var(--nav-h) + 2.75rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.preloader__progress-label {
+  font-size: var(--t-micro);
+  letter-spacing: var(--ls-wider);
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+.preloader__track {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--c-line-dark);
+}
+.preloader__fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--c-champagne);
+  transform: scaleX(0);
+  transform-origin: left;
+  /* The transform is set imperatively in Preloader.tsx so the bar advances
+     even when GSAP's requestAnimationFrame ticker is stalled. Smoothing
+     lives here in CSS rather than in a tween for the same reason. */
+  transition: transform 0.5s var(--ease-smooth);
+  will-change: transform;
+}
+
+/* ---- Tablet ------------------------------------------------- */
+@media (max-width: 1024px) {
+  .preloader__mark { width: 42px; height: 42px; }
+  .preloader__copy { margin-top: var(--s-6); }
+  .preloader__curtain::before { top: 2rem; }
+  .preloader__curtain::after { bottom: 2rem; }
+  .preloader__progress { bottom: 3rem; }
+}
+
+/* ---- Mobile: deliberately simpler composition --------------- */
+@media (max-width: 640px) {
+  .preloader__mark { width: 34px; height: 34px; }
+  .preloader__word { font-size: clamp(2.8rem, 16vw, 4.5rem); letter-spacing: 0.1em; }
+  .preloader__sub { font-size: 0.55rem; letter-spacing: 0.32em; }
+  .preloader__copy { margin-top: var(--s-5); }
+  .preloader__line1 { font-size: 0.6rem; }
+  .preloader__line2 { font-size: var(--t-md); }
+  .preloader__curtain::before, .preloader__curtain::after { display: none; }
+  .preloader__progress { bottom: 2.5rem; }
+  .preloader__progress-label { font-size: 0.55rem; }
+}
