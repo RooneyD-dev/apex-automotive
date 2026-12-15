@@ -1,0 +1,9 @@
+/* The GLB canvas fills its studio stage. Loaded only when a licensed
+   model URL is supplied — never in the photographic fallback. */
+
+.glb-viewer,
+.glb-viewer canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}

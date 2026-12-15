@@ -1,0 +1,267 @@
+/* Vehicle studio — photographic fallback + pluggable GLB viewer */
+
+.studio {
+  background: var(--c-surface-dark);
+  border: 1px solid var(--c-line-dark);
+}
+
+.studio__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--c-obsidian);
+  cursor: grab;
+  touch-action: none;
+  outline-offset: -3px;
+}
+
+.studio__stage.is-dragging {
+  cursor: grabbing;
+}
+
+.studio__stage.is-3d {
+  cursor: default;
+}
+
+.studio__image-wrap {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  transform-origin: center center;
+  transition: transform var(--dur-md) var(--ease-out-expo);
+}
+
+.studio__stage.is-dragging .studio__image-wrap {
+  transition: none;
+}
+
+.studio--still .studio__image-wrap {
+  transition: none;
+}
+
+.studio__image,
+.studio__image .media__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.studio__viewfinder {
+  position: absolute;
+  inset: var(--s-5);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.studio__viewfinder span {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--c-champagne);
+  border-style: solid;
+  opacity: 0.75;
+}
+
+.studio__viewfinder span:nth-child(1) { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.studio__viewfinder span:nth-child(2) { top: 0; right: 0; border-width: 1px 1px 0 0; }
+.studio__viewfinder span:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+.studio__viewfinder span:nth-child(4) { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+.studio__counter,
+.studio__hint,
+.studio__note {
+  font-family: var(--font-body);
+  color: var(--text-on-dark-muted);
+}
+
+.studio__counter {
+  position: absolute;
+  top: var(--s-5);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  font-size: var(--t-micro);
+  font-weight: 600;
+  letter-spacing: var(--ls-wider);
+  font-variant-numeric: tabular-nums;
+}
+
+.studio__zoom {
+  position: absolute;
+  left: var(--s-5);
+  bottom: var(--s-5);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: var(--s-1);
+  background: var(--c-overlay);
+  border: 1px solid var(--c-line-dark);
+  backdrop-filter: blur(8px);
+}
+
+.studio__zoom button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 var(--s-2);
+  background: transparent;
+  border: 0;
+  color: var(--text-on-dark);
+  font-size: var(--t-sm);
+  letter-spacing: var(--ls-wide);
+  transition: background var(--dur-xs) var(--ease-smooth), color var(--dur-xs) var(--ease-smooth);
+}
+
+.studio__zoom button:hover {
+  background: var(--c-champagne);
+  color: var(--c-obsidian);
+}
+
+.studio__zoom span {
+  min-width: 46px;
+  text-align: center;
+  font-size: var(--t-micro);
+  letter-spacing: var(--ls-wide);
+  font-variant-numeric: tabular-nums;
+}
+
+.studio__fullscreen {
+  position: absolute;
+  right: var(--s-5);
+  bottom: var(--s-5);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: 36px;
+  padding: 0 var(--s-3);
+  background: var(--c-overlay);
+  border: 1px solid var(--c-line-dark);
+  color: var(--text-on-dark);
+  font-size: var(--t-micro);
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  transition: background var(--dur-xs) var(--ease-smooth), color var(--dur-xs) var(--ease-smooth);
+}
+
+.studio__fullscreen:hover {
+  background: var(--c-ivory);
+  color: var(--c-obsidian);
+}
+
+.studio__fullscreen svg {
+  width: 14px;
+  height: 14px;
+}
+
+.studio__loading {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-size: var(--t-sm);
+  letter-spacing: var(--ls-wide);
+  color: var(--text-on-dark-muted);
+}
+
+.studio__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  border-top: 1px solid var(--c-line-dark);
+}
+
+.studio__views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+}
+
+.studio__view-tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-on-dark-muted);
+  font-family: var(--font-alt);
+  font-size: var(--t-sm);
+  letter-spacing: var(--ls-snug);
+  text-transform: uppercase;
+  transition: color var(--dur-xs) var(--ease-smooth), border-color var(--dur-xs) var(--ease-smooth);
+}
+
+.studio__view-tab:hover { color: var(--c-ivory); }
+
+.studio__view-tab.is-active {
+  color: var(--c-champagne-light);
+  border-color: var(--c-line-dark-strong);
+}
+
+.studio__view-n {
+  font-family: var(--font-body);
+  font-size: var(--t-micro);
+  color: var(--c-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.studio__hint {
+  font-size: var(--t-xs);
+  letter-spacing: 0.02em;
+}
+
+.studio__note {
+  padding: 0 var(--s-5) var(--s-5);
+  font-size: var(--t-xs);
+  line-height: 1.6;
+  max-width: 68ch;
+}
+
+/* Full screen */
+.studio--fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--c-obsidian);
+  border: 0;
+  padding: var(--s-4);
+}
+
+.studio__fullscreen-inner {
+  width: 100%;
+  max-width: 1440px;
+}
+
+.studio--fullscreen .studio__stage {
+  aspect-ratio: auto;
+  height: calc(100vh - var(--nav-h) - 9rem);
+  min-height: 320px;
+}
+
+@media (max-width: 900px) {
+  .studio__stage { aspect-ratio: 4 / 3; }
+  .studio__hint { display: none; }
+  .studio--fullscreen .studio__stage { height: calc(100vh - 12rem); }
+}
+
+@media (max-width: 560px) {
+  .studio__stage { aspect-ratio: 1 / 1; }
+  .studio__viewfinder { inset: var(--s-3); }
+  .studio__view-tab { padding: var(--s-2); font-size: var(--t-micro); }
+  .studio__view-n { display: none; }
+  .studio__zoom { left: var(--s-3); bottom: var(--s-3); }
+  .studio__fullscreen { right: var(--s-3); bottom: var(--s-3); }
+  .studio__fullscreen span { display: none; }
+  .studio__controls { padding: var(--s-3); }
+  .studio__note { padding: 0 var(--s-3) var(--s-4); }
+}
