@@ -5,5 +5,7 @@ dist
 .env
 .env.*
 .DS_Store
-.vercel
 *.log
+
+
+*.tsbuildinfo
